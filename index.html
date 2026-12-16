@@ -7,9 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#2B2B2F;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
-#stage{position:absolute;left:50%;top:calc(50% - 28px);width:1920px;height:1080px;transform-origin:center center}
-#stage section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+html,body{margin:0;height:100%;background:#FAF9F7;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
+#topline{position:fixed;left:0;top:0;right:0;height:6px;background:#A5392E;z-index:10}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:visible;display:none}
+#stage .topbar{display:none}
+#stage .footer .fmeta{display:none}
 #stage section.show{display:flex}
 :where(#stage) h1{font-size:96px;font-weight:600;margin:0} :where(#stage) h2{font-size:64px;font-weight:600;margin:0} :where(#stage) h3{font-size:44px;font-weight:600;margin:0} :where(#stage) p{font-size:32px;margin:0}
 aside{display:none}
@@ -233,10 +236,34 @@ section.dark .fmeta { color: #A9ACB2; }
 .lang button{font:800 24px/1.3 'Noto Sans KR',Arial,sans-serif;margin:0;padding:4px 22px;border:0;border-radius:999px;background:transparent;color:#9A9DA3;cursor:pointer}
 .lang button.on{background:#1E1E21;color:#FFFFFF;cursor:default}
 /* viewer bar */
-#bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:16px;color:#E8E6E3;font:500 15px/1 'Noto Sans KR',Arial,sans-serif}
-#bar button{background:#3A3A3F;color:#FFF;border:0;border-radius:8px;width:40px;height:36px;font-size:18px;cursor:pointer}
-#bar button:disabled{opacity:.35;cursor:default}
-#count{min-width:64px;text-align:center}
+#bar{position:fixed;right:28px;bottom:24px;display:flex;align-items:center;gap:14px;color:#1E1E21;font:500 18px/1 'Space Grotesk','Noto Sans KR',Arial,sans-serif;z-index:10}
+#bar button{background:transparent;color:#1E1E21;border:1.5px solid #1E1E21;border-radius:50%;width:48px;height:48px;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#bar button:disabled{opacity:.25;cursor:default}
+#count{min-width:64px;text-align:right;letter-spacing:.04em} #count b{font-weight:700} #count span{color:#9A9DA3}
+#hint{position:fixed;left:24px;bottom:24px;font:400 14px/1 'Noto Sans KR',Arial,sans-serif;color:#9A9DA3;z-index:10}
+
+/* edit mode */
+#editBtn{position:fixed;right:24px;top:20px;z-index:20;font:700 16px/1 'Noto Sans KR',Arial,sans-serif;color:#1E1E21;background:#FFFFFF;border:1.5px solid #1E1E21;border-radius:999px;padding:10px 18px;cursor:pointer}
+#editBar{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:20;display:none;align-items:center;gap:12px;background:#1E1E21;color:#FFFFFF;border-radius:999px;padding:8px 8px 8px 20px;font:500 15px/1 'Noto Sans KR',Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+#editBar button{font:700 15px/1 'Noto Sans KR',Arial,sans-serif;border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+#editSave{background:#A5392E;color:#FFFFFF} #editCancel{background:#3A3A3F;color:#FFFFFF}
+body.editing #editBar{display:flex} body.editing #editBtn{display:none}
+body.editing [data-ed]{outline:2px dashed rgba(165,57,46,.45);outline-offset:4px;border-radius:4px;cursor:text}
+body.editing [data-ed]:focus{outline:2px solid #A5392E;background:rgba(165,57,46,.06)}
+.ed-modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(20,20,22,.45)}
+.ed-modal.open{display:flex}
+.ed-box{width:420px;max-width:calc(100vw - 40px);background:#FFFFFF;border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);font:400 15px/1.5 'Noto Sans KR',Arial,sans-serif;color:#1E1E21}
+.ed-box h4{margin:0 0 6px;font-size:20px;font-weight:700} .ed-box p{margin:0 0 16px;color:#55585E;font-size:14px}
+.ed-box label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px;color:#55585E}
+.ed-box input[type=password],.ed-box input[type=text]{width:100%;box-sizing:border-box;border:1.5px solid #E2DEDA;border-radius:10px;padding:11px 12px;font:400 15px 'Noto Sans KR',Arial,sans-serif}
+.ed-box input:focus{outline:none;border-color:#1E1E21}
+.ed-row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.ed-row button{font:700 15px/1 'Noto Sans KR',Arial,sans-serif;border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
+.ed-primary{background:#1E1E21;color:#FFFFFF} .ed-ghost{background:#F1EEEA;color:#1E1E21}
+.ed-err{color:#A5392E;font-size:13px;min-height:18px;margin-top:8px}
+.ed-check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:#55585E}
+.ed-box a{color:#A5392E}
+#edToast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:#1E1E21;color:#FFFFFF;border-radius:10px;padding:12px 18px;font:500 15px/1.4 'Noto Sans KR',Arial,sans-serif;display:none;max-width:80vw;text-align:center}
 </style>
 </head>
 <body>
@@ -618,7 +645,9 @@ section.dark .fmeta { color: #A9ACB2; }
 </section>
 
 </div>
-<div id="bar"><button id="prev" aria-label="이전 슬라이드">‹</button><span id="count"></span><button id="next" aria-label="다음 슬라이드">›</button></div>
+<div id="topline"></div>
+<div id="bar"><span id="count"></span><button id="prev" aria-label="이전 슬라이드">‹</button><button id="next" aria-label="다음 슬라이드">›</button></div>
+<div id="hint">← → 방향키로 이동 · F 전체화면</div>
 <script>
 (function(){
   var stage=document.getElementById('stage');
@@ -630,16 +659,108 @@ section.dark .fmeta { color: #A9ACB2; }
     ['ko','en'].forEach(function(l){all[l].forEach(function(s,i){s.classList.toggle('show',l===lang&&i===idx);});});
     document.documentElement.lang=lang;
     stage.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===lang);});
-    document.getElementById('count').textContent=(idx+1)+' / '+n;
+    document.getElementById('count').innerHTML='<b>'+(idx+1)+'</b> <span>/ '+n+'</span>';
+    document.getElementById('hint').textContent=lang==='en'?'← → to navigate · F for full screen':'← → 방향키로 이동 · F 전체화면';
     document.getElementById('prev').disabled=idx===0; document.getElementById('next').disabled=idx===n-1;
     if(history.replaceState) history.replaceState(null,'',location.pathname+location.search+'#'+(idx+1));
   }
   function go(d){idx=Math.max(0,Math.min(n-1,idx+d)); render();}
-  function fit(){var s=Math.min(window.innerWidth/1920,(window.innerHeight-56)/1080)*0.96; stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080); stage.style.transform='translate(-50%,-50%) scale('+s+')';}
   stage.addEventListener('click',function(e){var b=e.target.closest('.lang button'); if(!b) return; lang=b.getAttribute('data-l'); try{localStorage.setItem('waveDeckLang',lang);}catch(err){} render();});
   document.getElementById('prev').onclick=function(){go(-1);}; document.getElementById('next').onclick=function(){go(1);};
-  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(1);} else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);} else if(e.key==='Home'){idx=0;render();} else if(e.key==='End'){idx=n-1;render();}});
+  document.addEventListener('keydown',function(e){if(window.__waveEditing&&(e.target.isContentEditable||e.target.tagName==='INPUT'))return; if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(1);} else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);} else if(e.key==='Home'){idx=0;render();} else if(e.key==='End'){idx=n-1;render();} else if(e.key==='f'||e.key==='F'){try{if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();}catch(err){}}});
   window.addEventListener('resize',fit); fit(); render();
+})();
+</script>
+
+<button id="editBtn" type="button">✎ 편집</button>
+<div id="editBar"><span id="editMsg">편집 중 · 텍스트를 클릭해서 고치세요</span><button id="editCancel" type="button">취소</button><button id="editSave" type="button">GitHub에 저장</button></div>
+<div class="ed-modal" id="pwModal"><div class="ed-box">
+<h4>편집 모드</h4><p>비밀번호를 입력하면 텍스트를 수정할 수 있어요.</p>
+<input type="password" id="pwInput" placeholder="비밀번호" autocomplete="off">
+<div class="ed-err" id="pwErr"></div>
+<div class="ed-row"><button class="ed-ghost" data-close type="button">닫기</button><button class="ed-primary" id="pwOk" type="button">확인</button></div>
+</div></div>
+<div class="ed-modal" id="ghModal"><div class="ed-box">
+<h4>GitHub에 저장</h4><p>처음 한 번 GitHub 토큰이 필요해요. 이 저장소의 <b>Contents: Read and write</b> 권한만 준 토큰을 만들어 붙여넣으세요. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">토큰 만들기</a></p>
+<label>저장소 (owner/repo)</label><input type="text" id="ghRepo" placeholder="owner/repo">
+<label>브랜치</label><input type="text" id="ghBranch" placeholder="비워두면 기본 브랜치">
+<label>GitHub 토큰</label><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off">
+<div class="ed-check"><input type="checkbox" id="ghRemember" checked><span>이 브라우저에 토큰 기억하기</span></div>
+<div class="ed-err" id="ghErr"></div>
+<div class="ed-row"><button class="ed-ghost" data-close type="button">취소</button><button class="ed-primary" id="ghOk" type="button">저장</button></div>
+</div></div>
+<div id="edToast"></div>
+
+<script>
+(function(){
+  var PW_HASH='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+  var FILE_PATH='index.html';
+  var body=document.body, stage=document.getElementById('stage');
+  function $(id){return document.getElementById(id);}
+  function toast(msg,ms){var t=$('edToast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},ms||3500);}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+  function open(id){$(id).classList.add('open');var i=$(id).querySelector('input');if(i)setTimeout(function(){i.focus();},30);}
+  function close(id){$(id).classList.remove('open');}
+  document.querySelectorAll('.ed-modal [data-close]').forEach(function(b){b.onclick=function(){close(b.closest('.ed-modal').id);};});
+  async function sha256(s){var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.prototype.map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
+  var TEXT_SEL='#stage section h1,#stage section h2,#stage section h3,#stage section p,#stage section li';
+  function editable(){return [].slice.call(stage.querySelectorAll(TEXT_SEL)).filter(function(el){return !el.closest('.lang')&&!el.querySelector('p,h1,h2,h3,li,div');});}
+  function startEdit(){editable().forEach(function(el){el.setAttribute('contenteditable','true');el.setAttribute('data-ed','');el.spellcheck=false;});body.classList.add('editing');window.__waveEditing=true;toast('편집 모드가 켜졌어요. 저장 전까지는 다른 사람에게 보이지 않아요.');}
+  $('editBtn').onclick=function(){$('pwErr').textContent='';$('pwInput').value='';open('pwModal');};
+  async function checkPw(){var v=$('pwInput').value;var ok=false;try{ok=(await sha256(v))===PW_HASH;}catch(e){$('pwErr').textContent='이 브라우저에서는 편집을 쓸 수 없어요(https 주소에서 열어주세요).';return;}
+    if(ok){close('pwModal');startEdit();}else{$('pwErr').textContent='비밀번호가 맞지 않아요.';}}
+  $('pwOk').onclick=checkPw; $('pwInput').addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')checkPw();});
+  $('editCancel').onclick=function(){if(confirm('저장하지 않은 수정 내용을 버릴까요?'))location.reload();};
+  stage.addEventListener('keydown',function(e){if(e.target.isContentEditable){e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey&&e.target.tagName!=='LI'){e.preventDefault();e.target.blur();}}},true);
+  stage.addEventListener('paste',function(e){if(!e.target.isContentEditable)return;e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t);});
+  function guessRepo(){var h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/i);if(!m)return '';var seg=location.pathname.split('/').filter(Boolean)[0];if(!seg||/\.html?$/i.test(seg))return m[1]+'/'+m[1]+'.github.io';return m[1]+'/'+seg;}
+  function serialize(){
+    var doc=document.documentElement.cloneNode(true);
+    doc.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable');el.removeAttribute('spellcheck');});
+    doc.querySelectorAll('[data-ed]').forEach(function(el){el.removeAttribute('data-ed');});
+    doc.querySelectorAll('section.show').forEach(function(el){el.classList.remove('show');});
+    doc.querySelectorAll('.lang button.on').forEach(function(el){el.classList.remove('on');});
+    doc.querySelectorAll('.ed-modal.open').forEach(function(el){el.classList.remove('open');});
+    var b=doc.querySelector('body');b.classList.remove('editing');if(!b.className)b.removeAttribute('class');
+    var st=doc.querySelector('#stage');st.removeAttribute('style');
+    var t=doc.querySelector('#edToast');t.removeAttribute('style');t.textContent='';
+    doc.querySelectorAll('#prev,#next').forEach(function(el){el.removeAttribute('disabled');});
+    doc.querySelectorAll('input').forEach(function(el){el.removeAttribute('value');});
+    doc.setAttribute('lang','ko');
+    return '<!DOCTYPE html>\n'+doc.outerHTML;
+  }
+  function b64(str){var bytes=new TextEncoder().encode(str),bin='';for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin);}
+  async function gh(url,opt,token){opt=opt||{};opt.headers=Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'},opt.headers||{});var r=await fetch(url,opt);var j=null;try{j=await r.json();}catch(e){}if(!r.ok){var err=new Error((j&&j.message)||('HTTP '+r.status));err.status=r.status;throw err;}return j;}
+  async function save(repo,branch,token){
+    $('editSave').disabled=true;$('editMsg').textContent='저장 중…';
+    try{
+      var api='https://api.github.com/repos/'+repo;
+      if(!branch){var info=await gh(api,{},token);branch=info.default_branch;}
+      var cur=await gh(api+'/contents/'+FILE_PATH+'?ref='+encodeURIComponent(branch),{},token);
+      await gh(api+'/contents/'+FILE_PATH,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update deck text from web editor',content:b64(serialize()),sha:cur.sha,branch:branch})},token);
+      body.classList.remove('editing');window.__waveEditing=false;
+      document.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable');el.removeAttribute('data-ed');});
+      toast('저장했어요. 1~2분 뒤 새로고침하면 모두에게 반영돼요.',6000);
+    }catch(e){
+      if(e.status===401||e.status===403){store('waveDeckGhToken',null);}
+      $('ghErr').textContent='저장하지 못했어요: '+e.message+(e.status===401?' (토큰을 확인해 주세요)':e.status===404?' (저장소·브랜치 이름이나 토큰 권한을 확인해 주세요)':e.status===409?' (다른 곳에서 먼저 수정됐어요. 새로고침 후 다시 시도해 주세요)':'');
+      open('ghModal');
+    }finally{$('editSave').disabled=false;$('editMsg').textContent='편집 중 · 텍스트를 클릭해서 고치세요';}
+  }
+  $('editSave').onclick=function(){
+    var token=store('waveDeckGhToken'),repo=store('waveDeckGhRepo')||guessRepo(),branch=store('waveDeckGhBranch')||'';
+    if(token&&repo){save(repo,branch,token);return;}
+    $('ghRepo').value=repo;$('ghBranch').value=branch;$('ghToken').value='';$('ghErr').textContent='';open('ghModal');
+  };
+  $('ghOk').onclick=function(){
+    var repo=$('ghRepo').value.trim(),branch=$('ghBranch').value.trim(),token=$('ghToken').value.trim()||store('waveDeckGhToken');
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){$('ghErr').textContent='저장소를 owner/repo 형식으로 적어주세요.';return;}
+    if(!token){$('ghErr').textContent='GitHub 토큰을 넣어주세요.';return;}
+    store('waveDeckGhRepo',repo);store('waveDeckGhBranch',branch||null);if($('ghRemember').checked)store('waveDeckGhToken',token);
+    close('ghModal');save(repo,branch,token);
+  };
+  document.querySelectorAll('.ed-modal input').forEach(function(i){i.addEventListener('keydown',function(e){e.stopPropagation();});});
 })();
 </script>
 </body>

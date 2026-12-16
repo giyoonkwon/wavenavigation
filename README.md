@@ -1,13 +1,12 @@
-# Wave 내비게이션 기능 소개 (Wave Navigation Feature Overview)
 
-`index.html`을 브라우저로 열면 발표 자료를 볼 수 있습니다.
+## 텍스트 편집하기
+1. 우측 상단 **✎ 편집** → 비밀번호 입력
+2. 점선으로 표시된 텍스트를 클릭해 수정 (한글·영문 각각 KO / EN 토글로 전환해서 수정)
+3. **GitHub에 저장** → 1~2분 뒤 새로고침하면 반영
 
-- 좌측 상단 **KO / EN** 토글로 언어 전환
-- 방향키(← →), 스페이스, 하단 버튼으로 페이지 이동
-- 링크 끝에 `#3`처럼 번호를 붙이면 해당 페이지로 바로 열림
-- 링크 끝에 `?lang=en`을 붙이면 영문으로 열림
+처음 저장할 때 GitHub 토큰이 필요합니다.
+- https://github.com/settings/personal-access-tokens/new 에서 Fine-grained token 생성
+- Repository access: 이 저장소만 선택 / Permissions → Contents: **Read and write**
+- 토큰은 입력한 브라우저에만 저장되며 저장소에는 올라가지 않습니다.
 
-## GitHub Pages로 공유하기
-1. 이 폴더(index.html, assets 폴더)를 저장소에 올립니다.
-2. 저장소 Settings → Pages에서 배포 브랜치를 선택합니다.
-3. 생성된 주소를 공유합니다.
+※ 비밀번호는 실수로 수정하는 것을 막기 위한 용도입니다. 실제 저장 권한은 GitHub 토큰이 가진 사람만 있습니다.
